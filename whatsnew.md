@@ -1,3 +1,9 @@
+## 2.7.2
+
+### Fixes
+
+- Incorrect package build
+
 ## 2.7.1
 
 ### Fixes
