@@ -1,3 +1,9 @@
+## 2.7.3
+
+### Fixes
+
+- The `hotkeys` prop of Editor is missing in the type definitions
+
 ## 2.7.2
 
 ### Fixes

@@ -1,4 +1,4 @@
-import type { ReactNode, FC } from 'react';
+import type { ReactNode, FC, ComponentProps } from 'react';
 import type { IToolbarItem } from '@svar-ui/react-toolbar';
 
 export declare const Editor: FC<{
@@ -41,6 +41,7 @@ export declare const Editor: FC<{
   placement?: 'inline' | 'sidebar' | 'modal' | 'fullscreen';
   readonly?: boolean;
   focus?: boolean;
+  hotkeys?: false | Record<string, (event?: KeyboardEvent) => void>;
   onChange?: (ev: {
     key: string;
     value: any;
@@ -66,6 +67,27 @@ export declare const Editor: FC<{
   }) => void;
   children?: ReactNode;
 }>;
+
+type TEditorProps = ComponentProps<typeof Editor>;
+
+export declare const Form: FC<
+  Pick<
+    TEditorProps,
+    | 'values'
+    | 'items'
+    | 'css'
+    | 'focus'
+    | 'autoSave'
+    | 'readonly'
+    | 'onChange'
+    | 'onSave'
+    | 'onAction'
+    | 'onValidation'
+    | 'children'
+  > & {
+    activeBatch?: string | number | null;
+  }
+>;
 
 export declare function registerEditorItem(
   type: string,
