@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Locale, Segmented } from '@svar-ui/react-core';
 import { Editor } from '../../src';
 
-import { de, cn, en } from '@svar-ui/editor-locales';
+import { de, cn, en, es, fr, it, jp, pt, ru } from '@svar-ui/editor-locales';
 import {
   de as deCore,
   cn as cnCore,
@@ -114,18 +114,16 @@ const langs = [
   { id: 'ru', label: 'RU' },
 ];
 
-// @svar/editor-locales currently ships en/cn/de only; the other languages get
-// core terms translated and fall back to English for the editor's own strings
 function getWords(lang) {
   if (lang === 'en') return { ...enCore, ...en };
   if (lang === 'cn') return { ...cnCore, ...cn };
   if (lang === 'de') return { ...deCore, ...de };
-  if (lang === 'es') return { ...esCore };
-  if (lang === 'fr') return { ...frCore };
-  if (lang === 'it') return { ...itCore };
-  if (lang === 'jp') return { ...jaCore };
-  if (lang === 'pt') return { ...ptCore };
-  if (lang === 'ru') return { ...ruCore };
+  if (lang === 'es') return { ...esCore, ...es };
+  if (lang === 'fr') return { ...frCore, ...fr };
+  if (lang === 'it') return { ...itCore, ...it };
+  if (lang === 'jp') return { ...jaCore, ...jp };
+  if (lang === 'pt') return { ...ptCore, ...pt };
+  if (lang === 'ru') return { ...ruCore, ...ru };
 }
 
 export default function Locales() {

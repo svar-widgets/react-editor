@@ -1,37 +1,68 @@
 import type { ReactNode, FC, ComponentProps } from 'react';
 import type { IToolbarItem } from '@svar-ui/react-toolbar';
 
-export declare const Editor: FC<{
-  values?: Record<string, any>;
-  items?: {
-    comp?: string | FC<any>;
-    key?: string;
-    /** multi-field item: the comp receives/emits a composite object keyed by
-     * these field names, while changes report the real field keys */
-    keys?: (string | number)[];
-    /** render the item without a Field wrapper, filling the whole form */
-    fill?: boolean;
+export interface IItemConfig {
+  comp?: string | FC<any>;
+  key?: string;
+  /** multi-field item: the comp receives/emits a composite object keyed by
+   * these field names, while changes report the real field keys */
+  keys?: (string | number)[];
+  /** render the item without a Field wrapper, filling the whole form */
+  fill?: boolean;
+  label?: string;
+  labelTemplate?: (value: any) => string;
+  column?: 'right' | 'left';
+  batch?: string | number;
+  hidden?: boolean;
+  section?: string;
+  sectionMode?: 'accordion' | 'exclusive';
+  activeSection?: boolean;
+  options?: {
+    id?: string | number;
     label?: string;
-    labelTemplate?: (value: any) => string;
-    column?: 'right' | 'left';
-    batch?: string | number;
-    hidden?: boolean;
-    section?: string;
-    sectionMode?: 'accordion' | 'exclusive';
-    activeSection?: boolean;
-    options?: {
-      id?: string | number;
-      label?: string;
-      [key: string]: any;
-    }[];
-    required?: boolean;
-    validation?: (value: any) => boolean;
-    validationMessage?: string;
-    config?: {
-      [key: string]: any;
-    };
     [key: string]: any;
   }[];
+  required?: boolean;
+  validation?: (value: any) => boolean;
+  validationMessage?: string;
+  config?: {
+    [key: string]: any;
+  };
+  [key: string]: any;
+}
+
+export type THotkeys = false | Record<string, (event?: KeyboardEvent) => void>;
+
+export type TChangeHandler = (ev: {
+  key: string;
+  value: any;
+  update: Record<string, any>;
+  input?: boolean;
+}) => void;
+
+export type TSaveHandler = (ev: {
+  changes: Record<string, any>;
+  values: Record<string, any>;
+}) => void;
+
+export type TActionResultHandler = (ev: {
+  item: IToolbarItem;
+  values: Record<string, any>;
+  changes: Record<string, any>;
+}) => void;
+
+export type TValidationHandler = (ev: {
+  errors: {
+    [key: string]: {
+      errorType: 'validation' | 'required';
+    };
+  };
+  values: Record<string, any>;
+}) => void;
+
+export declare const Editor: FC<{
+  values?: Record<string, any>;
+  items?: IItemConfig[];
   css?: string;
   activeBatch?: string | number;
   topBar?: boolean | { items: IToolbarItem[] };

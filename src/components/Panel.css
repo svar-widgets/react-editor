@@ -12,7 +12,7 @@
 }
 
 .wx-inline-form.wx-85HDaNoA,
-.wx-inline-form.wx-85HDaNoA .wx-content.wx-85HDaNoA {
+.wx-inline-form.wx-85HDaNoA .wx-content:where(.wx-85HDaNoA) {
   overflow: visible;
 }
 

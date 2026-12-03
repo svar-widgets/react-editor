@@ -1,3 +1,10 @@
+## 2.7.4
+
+### Fixes
+
+- Item, hotkey and event handler types are not exported from the type definitions
+- Editor with columns layout in inline placement doesn't clip vertical overflow
+
 ## 2.7.3
 
 ### Fixes
